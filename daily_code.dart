@@ -224,3 +224,13 @@ String shortestNote() {
 void printShortestNote() {
   print('Shortest note: ${shortestNote()}');
 }
+// Day 25 - Average length of day notes
+double averageNoteLength() {
+  if (days.isEmpty) return 0;
+  final total = days.fold(0, (sum, day) => sum + day.note.length);
+  return total / days.length;
+}
+
+void printAverageNoteLength() {
+  print('Average note length: ${averageNoteLength()}');
+}
