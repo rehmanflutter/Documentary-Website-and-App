@@ -129,3 +129,12 @@ Is file mein Documentary Website and App (story-video-maker) ki rozana nayi feat
 - Player, timeline aur .webm/.srt export sab copy ko uski jagah par dikhate/chalate hain, kyunke sab scenes ko position ke hisaab se padhte hain.
 - Code summary: Naya server action `duplicateScene` — scene ki copy nayi id ke saath banata hai (narration, image prompt, image blob URL aur "tasveer na banao" choice samet), copy ko original ke foran baad insert karta hai aur baad wali scenes ki positions shift karta hai. Client mein scene list aur editor timeline dono mein "Copy banao" button; copy banne par stage nayi copy par jata hai. Koi schema/migration change nahi. Purani features untouched.
 - Verify hua: sandbox test mein scene (position 2, tasveer samet) duplicate ki — copy position 3 par wohi narration/image prompt/image ke saath aayi, baad wali scenes 3→4, 4→5 shift huin; copy ki narration badalne par original unchanged raha; build/audit pass.
+
+
+## 2026-11-29 — Video ki Lambai Badlo (Change Target Duration)
+
+- Studio mein ab har video ki target lambai badli ja sakti hai: progress card mein "Video ki lambai badlo" buttons (1 minute, 5, 10, 30 minute, 1 ghanta). Click par nayi lambai server par save hoti hai aur reload ke baad bhi wahi rehti hai.
+- Progress bar aur "tayyar" haalat nayi lambai ke hisaab se dikhte hain; "Poori Video Tayyar Karo" nayi lambai tak scenes aur tasveerein banata hai.
+- Lambai chhoti karne par bani hui scenes/tasveerein delete nahi hotin — video bas "tayyar" dikhta hai; barhane par purani scenes waisi hi rehti hain, sirf baaqi lambai ke naye scenes bante hain.
+- Code summary: Naya server action `updateTargetDuration` — project ki `target_seconds` update karta hai (sirf wahi field; scenes, tasveerein, narration untouched). Client mein progress card par lambai buttons; progress %, scriptComplete, planMoreScenes aur prepareFullVideo pehle se summary/row ki targetSeconds parhte hain, is liye nayi lambai har jagah khud lagoo hoti hai. Koi schema/migration change nahi — `target_seconds` column pehle se maujood tha. Purani features untouched.
+- Verify hua: sandbox test mein project 2 ki lambai 60s se 600s ki gayi — sceneCount 4 aur readyScenes 4 bilkul waisay hi rahe; phir wapas 60s ki gayi — scenes phir bhi 4/4 mehfooz, estimatedSeconds 66 target 60 se zyada hai is liye video complete count hota hai (koi deletion nahi); build/audit pass.
