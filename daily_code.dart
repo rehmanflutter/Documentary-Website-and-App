@@ -234,3 +234,11 @@ double averageNoteLength() {
 void printAverageNoteLength() {
   print('Average note length: ${averageNoteLength()}');
 }
+// Day 26 - Total characters in all day notes
+int totalNoteCharacters() {
+  return days.fold(0, (sum, day) => sum + day.note.length);
+}
+
+void printTotalNoteCharacters() {
+  print('Total note characters: ${totalNoteCharacters()}');
+}
