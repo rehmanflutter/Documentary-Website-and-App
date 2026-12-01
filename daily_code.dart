@@ -220,7 +220,6 @@ String shortestNote() {
   return days.fold(days.first.note, (shortest, day) =>
       day.note.length < shortest.length ? day.note : shortest);
 }
-
 void printShortestNote() {
   print('Shortest note: ${shortestNote()}');
 }
@@ -241,4 +240,14 @@ int totalNoteCharacters() {
 
 void printTotalNoteCharacters() {
   print('Total note characters: ${totalNoteCharacters()}');
+}
+
+
+// Day 27 - Count notes longer than a given length
+int countLongNotes(int minLength) {
+  return days.where((day) => day.note.length > minLength).length;
+}
+
+void printCountLongNotes(int minLength) {
+  print('Notes longer than $minLength chars: ${countLongNotes(minLength)}');
 }
