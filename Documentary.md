@@ -143,3 +143,13 @@ Is file mein Documentary Website and App (story-video-maker) ki rozana nayi feat
 ## 2026-11-30 — Scene ki Narration Dobara Likho (AI se nayi line)
 
 Har scene ke liye scene list aur editor timeline mein "Narration dobara likho" button. Dabane par naya server action `rewriteSceneNarration` AI se usi scene ki narration line dobara likhta hai — wahi mauzu, wahi andaaz, naye alfaaz, aur purani line ke word count ke ±6 alfaaz ke andar lambai. Sirf narration save hoti hai; scene ki tasveer aur image prompt bilkul nahi badalte. Nayi line player, subtitles, .srt export, .webm export aur script download mein khud aa jati hai. Jab tak nayi line na aaye purani line hi dikhti rehti hai; fail ho to purani line mehfooz rehti hai aur dobara koshish ka message dikhta hai. Yeh maujood "Narration badlo" (khud likh kar badlo) se alag hai — AI se nayi line likhwane ki feature hai.
+
+
+## 2026-12-01 — Scene Hatao (Delete Scene)
+
+- Studio/editor mein har scene ke saath "✕ Hatao" button (scene list aur editor timeline dono jagah).
+- Dabane par pehle usi scene ke neeche confirmation khulta hai — "Kya aap ye scene hatana chahte hain?" — "Haan, hatao" par hi scene server par hamesha ke liye delete hota hai; "Cancel" par kuch nahi hota.
+- Delete ke baad baaki scenes ki positions server dobara 1..N kar deta hai, is liye hataya hua scene player, timeline, subtitles, .srt export, .webm export aur script download mein kahin nahi rehta; list/timeline foran refetch hoti hai aur success notice aata hai.
+- Aakhri bacha hua scene delete nahi ho sakta — video mein kam az kam ek scene lazmi hai; client aur server dono par saaf message "Aakhri scene nahi hataya ja sakta — video mein kam az kam ek scene lazmi hai." dikhta hai aur scene mehfooz rehta hai.
+- Code summary: Naya server action `deleteScene` — scene delete karta hai, baaki scenes ki positions renumber karta hai, aur aakhri scene par error deta hai. Client mein scene list aur editor timeline dono mein "✕ Hatao" button + inline confirmation panel; confirm par deleteScene call, phir project refetch, projects list invalidate, skip list se scene saaf, aur success notice. Koi schema/migration change nahi. Purani features untouched.
+- Verify hua: sandbox test project (4 scenes) par position 2 ki scene delete ki — baaki scenes 1/3/4 renumber hokar 1/2/3 ho gayeen; aakhri scene tak delete karke aakhri wali par delete mana hua aur woh scene position 1 par mehfooz rahi; build/audit pass.
