@@ -275,7 +275,3 @@ bool hasNoteShorterThan(int maxLength) {
 void printHasShortNote(int maxLength) {
   print('Has note shorter than $maxLength chars: ${hasNoteShorterThan(maxLength)}');
 }
-
-
-
-
