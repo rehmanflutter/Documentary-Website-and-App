@@ -275,3 +275,11 @@ bool hasNoteShorterThan(int maxLength) {
 void printHasShortNote(int maxLength) {
   print('Has note shorter than $maxLength chars: ${hasNoteShorterThan(maxLength)}');
 }
+// Day 31 - Check if all notes are longer than a given length
+bool allNotesLongerThan(int minLength) {
+  return days.every((day) => day.note.length > minLength);
+}
+
+void printAllNotesLongerThan(int minLength) {
+  print('All notes longer than $minLength chars: ${allNotesLongerThan(minLength)}');
+}
