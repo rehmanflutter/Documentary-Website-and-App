@@ -181,3 +181,11 @@ Har scene ke liye scene list aur editor timeline mein "Narration dobara likho" b
 
 
 
+
+## 2026-12-05 — Scene ki Duration Badlo (Per-Scene Display Duration)
+- Har scene ki display duration ab 2–30 seconds ke darmiyan set ki ja sakti hai, ya "Auto" par rakhi ja sakti hai (narration ke word-count se ~130 wpm estimate, jaisi pehle thi).
+- Scene list aur editor timeline dono mein har scene ke saath − / + buttons aur Auto button; Auto par maujooda effective duration (~Xs) dikhta hai.
+- Player mein scene tab badalta hai jab narration khatam ho AUR chosen duration poori ho — jo bhi baad mein ho; narration kabhi nahi kat-ti.
+- .webm export aur .srt download ki segment timing bhi isi effective duration ke hisaab se hoti hai.
+- Purani scenes default Auto hain, is liye bani hui videos ki lambai aur exports nahi badle. Scene duplicate, doosri video mein copy, aur poori video duplicate par duration setting saath copy hoti hai. Nayi add ki hui scene default Auto hoti hai.
+- Code summary: scenes table mein naya nullable column duration_seconds (migration 0007); naya server action updateSceneDuration (validation 2–30s, null = Auto); client mein scene list aur timeline mein duration controls; player mein hold logic aur timer chain effective duration se wired; .srt aur .webm export timing ke liye sceneSeconds/exportSegSeconds helpers. Shorts export jaan-boojh kar purani timing par rakha gaya. Build typecheck pass; sandbox mein verify: purani scenes durationSeconds null, 12s set hua, 1s/31s reject, null se Auto, duplicate/copy ne duration copy ki.
