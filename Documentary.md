@@ -189,3 +189,15 @@ Har scene ke liye scene list aur editor timeline mein "Narration dobara likho" b
 - .webm export aur .srt download ki segment timing bhi isi effective duration ke hisaab se hoti hai.
 - Purani scenes default Auto hain, is liye bani hui videos ki lambai aur exports nahi badle. Scene duplicate, doosri video mein copy, aur poori video duplicate par duration setting saath copy hoti hai. Nayi add ki hui scene default Auto hoti hai.
 - Code summary: scenes table mein naya nullable column duration_seconds (migration 0007); naya server action updateSceneDuration (validation 2–30s, null = Auto); client mein scene list aur timeline mein duration controls; player mein hold logic aur timer chain effective duration se wired; .srt aur .webm export timing ke liye sceneSeconds/exportSegSeconds helpers. Shorts export jaan-boojh kar purani timing par rakha gaya. Build typecheck pass; sandbox mein verify: purani scenes durationSeconds null, 12s set hua, 1s/31s reject, null se Auto, duplicate/copy ne duration copy ki.
+
+
+## 2026-12-06 — Scene ko Video se Chhupao (Skip Scene)
+
+- Har scene ke saath Studio ki scene list aur editor timeline dono mein "Chhupao" / "Wapas dikhao" toggle — chhupane par scene DELETE nahi hota, us ki narration aur tasveer server par mehfooz rehti hai.
+- Chhupi hui scene player ki narration queue, stage, subtitles, .webm export, .srt download, Shorts (9:16) aur script download mein bilkul nahi aati; scene list aur timeline mein woh dimmed dikhti hai "Chhupi hui" badge ke saath.
+- Ek click se wapas dikhai ja sakti hai — tasveer dobara banane ki zaroorat nahi.
+- Aakhri dikhai dene wali scene nahi chhupai ja sakti — video mein kam se kam ek scene lazmi hai (client par saaf message, server par bhi wahi rule).
+- Auto image generation chhupi hui scenes ki tasveer nahi banati; "Tasveer banao" se manually phir bhi ban sakti hai.
+- Scene duplicate, doosri video mein copy, aur poori video duplicate par chhupi/dikhi setting saath copy hoti hai; progress/target ka hisaab sirf dikhai dene wali scenes se hota hai.
+- Code summary: scenes table mein naya boolean column skipped (migration 0008); naya server action updateSceneSkipped (aakhri visible scene ko skip karne par error); client mein scene list aur timeline mein toggle + badge; player queue/timer chain, stage index, .srt, .webm/Shorts export aur ScriptSection sab ek hi visibleScenes list se chalte hain. Build/audit pass.
+- Verify hua: sandbox test project (4 scenes) par scene chhupane se skipped:true aaya, imageUrl waisi hi rahi, estimatedSeconds 66 se 49 ho gaya (17 sec kam), visibleScenes 4→3; duplicate ne skipped:true copy kiya; aakhri visible scene chhupane ki koshish server ne reject ki; teeno scenes wapas dikhane par project asal haalat mein wapas aa gaya.
