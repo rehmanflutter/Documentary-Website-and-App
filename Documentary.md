@@ -201,3 +201,13 @@ Har scene ke liye scene list aur editor timeline mein "Narration dobara likho" b
 - Scene duplicate, doosri video mein copy, aur poori video duplicate par chhupi/dikhi setting saath copy hoti hai; progress/target ka hisaab sirf dikhai dene wali scenes se hota hai.
 - Code summary: scenes table mein naya boolean column skipped (migration 0008); naya server action updateSceneSkipped (aakhri visible scene ko skip karne par error); client mein scene list aur timeline mein toggle + badge; player queue/timer chain, stage index, .srt, .webm/Shorts export aur ScriptSection sab ek hi visibleScenes list se chalte hain. Build/audit pass.
 - Verify hua: sandbox test project (4 scenes) par scene chhupane se skipped:true aaya, imageUrl waisi hi rahi, estimatedSeconds 66 se 49 ho gaya (17 sec kam), visibleScenes 4→3; duplicate ne skipped:true copy kiya; aakhri visible scene chhupane ki koshish server ne reject ki; teeno scenes wapas dikhane par project asal haalat mein wapas aa gaya.
+
+
+## 2026-12-07 — Video List se Delete Karo (Delete from "Meri videos" List)
+
+- "Meri videos" list mein har project card par ab "Naam badlo" aur "Duplicate (Copy banao)" ke barabar "Delete karein" button bhi hai — video delete karne ke liye ab project khol kar Studio ke neeche scroll karne ki zaroorat nahi.
+- Button dabane par usi card par Studio wala hi do-step confirm khulta hai: "Ye video aur is ke tamam scenes delete ho jayenge?" — "Haan, delete karein" / "Cancel". Confirm par hi delete hota hai; Cancel par kuch nahi hota, is liye ghalti se delete nahi hota.
+- Confirm par maujooda deleteProject action video aur uske tamam scenes delete kar deta hai aur list turant refetch hokar update ho jati hai.
+- Studio ke andar wala delete button bhi barkarar hai; rename, duplicate, duration, skip, copy-to-project aur Shorts (720x1280 full-frame) ka behaviour bilkul waisa hi hai.
+- Code summary: Client mein list card ke action row mein "Delete karein" button — click sirf deleteAskId set karta hai (koi API call nahi), jo card ki action row ko Studio wale do-step confirm se badal deta hai; "Haan, delete karein" par maujooda api.deleteProject mutation chalti hai, jiski onSuccess listProjects query invalidate karke list refetch karti hai; onError par notice dikhta hai. Koi server action, schema ya migration change nahi — deleteProject pehle se scenes phir project delete karta hai. Build/audit pass.
+- Verify hua: build/audit pass; list card mein teeno buttons (Naam badlo, Duplicate, Delete karein) wired; confirm ke baghair koi delete call nahi; maujooda 2 projects aur 8 scenes ko haath nahi lagaya gaya.
