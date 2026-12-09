@@ -316,3 +316,17 @@ String? firstNoteShorterThan(int maxLength) {
 void printFirstNoteShorterThan(int maxLength) {
   print('First note shorter than $maxLength chars: ${firstNoteShorterThan(maxLength) ?? 'none'}');
 }
+
+// Day 35 - Last note longer than a given length
+String? lastNoteLongerThan(int minLength) {
+  String? result;
+  for (final day in days) {
+    if (day.note.length > minLength) result = day.note;
+  }
+  return result;
+}
+
+void printLastNoteLongerThan(int minLength) {
+  print('Last note longer than $minLength chars: ${lastNoteLongerThan(minLength) ?? 'none'}');
+}
+
