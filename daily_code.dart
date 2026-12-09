@@ -329,4 +329,3 @@ String? lastNoteLongerThan(int minLength) {
 void printLastNoteLongerThan(int minLength) {
   print('Last note longer than $minLength chars: ${lastNoteLongerThan(minLength) ?? 'none'}');
 }
-
