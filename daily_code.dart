@@ -342,3 +342,12 @@ String? lastNoteShorterThan(int maxLength) {
 void printLastNoteShorterThan(int maxLength) {
   print('Last note shorter than $maxLength chars: ${lastNoteShorterThan(maxLength) ?? 'none'}');
 }
+
+// Day 37 - List notes longer than a given length
+List<String> notesLongerThan(int minLength) {
+  return days.where((day) => day.note.length > minLength).map((day) => day.note).toList();
+}
+
+void printNotesLongerThan(int minLength) {
+  print('Notes longer than $minLength chars: ${notesLongerThan(minLength).join(', ')}');
+}
