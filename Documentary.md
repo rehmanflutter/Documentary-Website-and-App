@@ -244,3 +244,10 @@ Har scene ke liye scene list aur editor timeline mein "Narration dobara likho" b
 - **Code summary:** Naya server action updateProjectStyle (style enum — wohi 14 keys jo createProject mein hain); sirf project ki style aur imageStyle (server ke STYLES map se) update karta hai, styleBible jaan-boojh kar untouched taake video ke characters/duniya wahi rahein; planMoreScenes, generateSceneImage/generatePoster, generatePublishKit, rewriteSceneNarration, translateSceneNarration aur addCustomScene sab pehle se project row se style padhte hain, is liye koi aur wiring nahi chahiye thi; duplicateProject style + imageStyle copy karta hai. Koi schema/migration change nahi.
 
 - **Verify hua:** sandbox test mein updateProjectStyle ne project ka style nature se mystery badla, baaki fields (language, target, scenes, subtitle style, music) bilkul waisi hi rahein; invalid key "bogus_style" schema ne reject kar di; Studio probe mein 14 pills render hue, maujooda style highlight tha, Adventure chun kar Save par notice aaya aur refetch ke baad highlight Adventure par shift ho gaya (persistence confirm). Build/audit pass.
+
+## 2026-12-12 — Pasandeeda Videos (Favorite Videos)
+
+- "Meri videos" list mein har video card par star button hai: "☆ Pasandeeda karein" / "★ Pasandeeda hai".
+- Favorite state database mein per project save hoti hai, is liye reload ke baad bhi pasandeeda videos yaad rehti hain; purani videos default non-favorite hain.
+- Search ke saath "Sab videos" / "★ Sirf pasandeeda" filter hai, jo title/prompt search ke saath mil kar kaam karta hai; counts aur Roman Urdu empty-state message bhi sahi dikhte hain.
+- Code summary: projects table mein `is_favorite` column (migration 0010, default 0), `updateProjectFavorite` server action favorite state save karti hai, aur client list star toggle + favorite filter + combined search filtering handle karta hai. Existing projects, scenes, images aur settings preserve hain.
