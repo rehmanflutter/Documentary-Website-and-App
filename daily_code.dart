@@ -360,3 +360,12 @@ List<String> notesShorterThan(int maxLength) {
 void printNotesShorterThan(int maxLength) {
   print('Notes shorter than $maxLength chars: ${notesShorterThan(maxLength).join(', ')}');
 }
+
+// Day 39 - List notes equal to a given length
+List<String> notesEqualToLength(int length) {
+  return days.where((day) => day.note.length == length).map((day) => day.note).toList();
+}
+
+void printNotesEqualToLength(int length) {
+  print('Notes equal to $length chars: ${notesEqualToLength(length).join(', ')}');
+}
