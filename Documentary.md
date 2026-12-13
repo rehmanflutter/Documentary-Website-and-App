@@ -251,3 +251,9 @@ Har scene ke liye scene list aur editor timeline mein "Narration dobara likho" b
 - Favorite state database mein per project save hoti hai, is liye reload ke baad bhi pasandeeda videos yaad rehti hain; purani videos default non-favorite hain.
 - Search ke saath "Sab videos" / "★ Sirf pasandeeda" filter hai, jo title/prompt search ke saath mil kar kaam karta hai; counts aur Roman Urdu empty-state message bhi sahi dikhte hain.
 - Code summary: projects table mein `is_favorite` column (migration 0010, default 0), `updateProjectFavorite` server action favorite state save karti hai, aur client list star toggle + favorite filter + combined search filtering handle karta hai. Existing projects, scenes, images aur settings preserve hain.
+
+## 2026-12-13 — Videos ko Sort Karo
+
+- **Feature:** "Meri videos" list mein "Tartib (Sort)" control — videos ko "Nayi pehle" (default), "Purani pehle", "Naam A–Z" ya "Naam Z–A" tartib mein dikhana.
+- **Kya karti hai:** Tartib foran bina page reload ke badal jati hai, maujooda Search (title/prompt) aur Pasandeeda filter (Sab videos / Sirf pasandeeda) ke saath mil kar bhi sahi kaam karti hai, sahi video count aur Roman Urdu empty-state ke saath. Naam wali tartib case-insensitive hai aur Urdu/Roman Urdu/English titles sab par chalti hai. Chuni hui tartib save ho jati hai, is liye page dobara khulne/reload par bhi wahi tartib milti hai.
+- **Code summary:** Sort choice server par app_settings mein save hoti hai (migration 0011); getVideoSort / updateVideoSort actions sort choice ko parhte/likhte hain (default "newest"). Client par "Meri videos" list search + favorite filter ke baad chuni hui tartib apply karti hai. Build/audit pass; chaaron sort options, search+favorite combination aur reload par persistence verify hue. Existing projects/scenes/settings preserve hain.
