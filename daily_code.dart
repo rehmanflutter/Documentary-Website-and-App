@@ -369,3 +369,12 @@ List<String> notesEqualToLength(int length) {
 void printNotesEqualToLength(int length) {
   print('Notes equal to $length chars: ${notesEqualToLength(length).join(', ')}');
 }
+
+// Day 40 - Count notes equal to a given length
+int countNotesEqualToLength(int length) {
+  return days.where((day) => day.note.length == length).length;
+}
+
+void printCountNotesEqualToLength(int length) {
+  print('Notes equal to $length chars: ${countNotesEqualToLength(length)}');
+}
