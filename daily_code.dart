@@ -387,3 +387,12 @@ bool hasNoteEqualToLength(int length) {
 void printHasNoteEqualToLength(int length) {
   print('Has note equal to $length chars: ${hasNoteEqualToLength(length)}');
 }
+
+// Day 42 - Check if all notes are equal to a given length
+bool allNotesEqualToLength(int length) {
+  return days.every((day) => day.note.length == length);
+}
+
+void printAllNotesEqualToLength(int length) {
+  print('All notes equal to $length chars: ${allNotesEqualToLength(length)}');
+}
