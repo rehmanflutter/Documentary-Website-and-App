@@ -271,3 +271,13 @@ Har scene ke liye scene list aur editor timeline mein "Narration dobara likho" b
 - Istemal: Video kholo, Studio mein "Channel Naam Watermark" section mein apne channel ka naam likho — watermark foran player stage ke corner mein aur Shorts (9:16) preview par dikhega, aur download hone wali .webm video mein bhi shamil hoga.
 - Code summary: Watermark setting (naam, on/off, jagah, size) har project ke saath server par save hoti hai; player aur Shorts preview mein semi-transparent background ke saath overlay dikhta hai; .webm export mein landscape aur Shorts dono ke canvas drawing mein har scene par watermark draw hota hai. Naam khaali ho ya toggle OFF ho to watermark kahin nahi dikhta, aur neeche wali jagah par woh subtitle bar ke upar rehta hai.
 - Verification: Build/audit pass; naam, jagah aur size badal kar page reload karne par setting wapas aayi (server persistence), Shorts preview mein watermark dikha, OFF karne par band ho gaya.
+
+
+## 2026-12-16 — Scene Transition Effect
+
+Studio mein naya "Scene Transition" section: poori video ke liye ek transition style choose karein — Fade (naram ghulna, default), Zoom (ahista zoom-in), Slide (side se aana) ya None (koi effect nahi). Choice badalte hi player stage aur Shorts (9:16) preview par effect foran dikhta hai, "Save ho gaya ✓" confirmation ke sath server par project ke sath save ho jata hai, video dobara kholne par wahi style wapas aata hai aur duplicate project mein bhi copy hota hai. Download wali .webm video aur Shorts export mein bhi wahi transition canvas par record hota hai; subtitles, watermark aur narration timing par koi asar nahi, aur purani videos default Fade par pehle jaisi chalti hain.
+
+Code summary:
+- Server: projects table par naya transitionStyle column (default "fade"); nayi action updateTransitionSetting style validate karke (fade/zoom/slide/none) project row par save karti hai; duplicateProject setting copy karta hai; getProject/listProjects transitionStyle wapas bhejte hain.
+- Client: Studio mein watermark section ke neeche "Scene Transition" section (4 option buttons, selected highlighted, save confirmation); player stage aur Shorts preview mein CSS keyframes (fade opacity, slide x-offset, zoom scale/Ken Burns) scene+style key remount se chalte hain.
+- Export: .webm canvas drawSegment/drawSegmentV mein fade alpha blend, slide x-offset, zoom ahista scale, none foran cut record hota hai.
