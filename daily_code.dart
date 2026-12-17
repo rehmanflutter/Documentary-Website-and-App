@@ -396,3 +396,12 @@ bool allNotesEqualToLength(int length) {
 void printAllNotesEqualToLength(int length) {
   print('All notes equal to $length chars: ${allNotesEqualToLength(length)}');
 }
+
+// Day 43 - First note equal to a given length
+String? firstNoteEqualToLength(int length) {
+  final matches = notesEqualToLength(length);
+  return matches.isEmpty ? null : matches.first;
+}
+void printFirstNoteEqualToLength(int length) {
+  print('First note equal to $length chars: ${firstNoteEqualToLength(length) ?? 'none'}');
+}
