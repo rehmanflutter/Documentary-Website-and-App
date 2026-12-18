@@ -405,3 +405,12 @@ String? firstNoteEqualToLength(int length) {
 void printFirstNoteEqualToLength(int length) {
   print('First note equal to $length chars: ${firstNoteEqualToLength(length) ?? 'none'}');
 }
+
+// Day 44 - Last note equal to a given length
+String? lastNoteEqualToLength(int length) {
+  final matches = notesEqualToLength(length);
+  return matches.isEmpty ? null : matches.last;
+}
+void printLastNoteEqualToLength(int length) {
+  print('Last note equal to $length chars: ${lastNoteEqualToLength(length) ?? 'none'}');
+}
