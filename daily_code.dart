@@ -414,3 +414,12 @@ String? lastNoteEqualToLength(int length) {
 void printLastNoteEqualToLength(int length) {
   print('Last note equal to $length chars: ${lastNoteEqualToLength(length) ?? 'none'}');
 }
+
+// Day 45 - List notes between two lengths
+List<String> notesBetweenLengths(int minLength, int maxLength) {
+  return days.where((day) => day.note.length >= minLength && day.note.length <= maxLength).map((day) => day.note).toList();
+}
+
+void printNotesBetweenLengths(int minLength, int maxLength) {
+  print('Notes between $minLength and $maxLength chars: ${notesBetweenLengths(minLength, maxLength).join(', ')}');
+}
