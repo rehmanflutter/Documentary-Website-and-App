@@ -423,3 +423,12 @@ List<String> notesBetweenLengths(int minLength, int maxLength) {
 void printNotesBetweenLengths(int minLength, int maxLength) {
   print('Notes between $minLength and $maxLength chars: ${notesBetweenLengths(minLength, maxLength).join(', ')}');
 }
+
+// Day 46 - Count notes between two lengths
+int countNotesBetweenLengths(int minLength, int maxLength) {
+  return notesBetweenLengths(minLength, maxLength).length;
+}
+
+void printCountNotesBetweenLengths(int minLength, int maxLength) {
+  print('Notes between $minLength and $maxLength chars: ${countNotesBetweenLengths(minLength, maxLength)}');
+}
