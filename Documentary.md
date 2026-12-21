@@ -310,3 +310,21 @@ Code summary: project row par tags save hote hain; naye server actions `addProje
 - **Feature:** Video Status Tracker (Draft / Tayyar / Upload Ho Gayi)
 - **Kya karti hai:** Studio ke "Video Status" section se har video ka status Draft, Tayyar ya Upload Ho Gayi chuna ja sakta hai; status server par save hota hai aur reload/reopen par wahi milta hai. "Meri videos" list mein har card par rang-daar status badge dikhta hai, aur Sab / Draft / Tayyar / Upload Ho Gayi status filter (har status ki tadaad ke saath) search, pasandeeda filter, tag filter aur sort ke saath mil kar kaam karta hai. Purani/nayi videos aur duplicate copy Draft se shuru hoti hain; galat status value server reject kar deta hai, aur status badalne se scenes/images/settings nahi badalte.
 - **Code summary:** projects table mein status column (default 'draft'), updateProjectStatus server action enum validation ke saath, duplicateProject status ko 'draft' reset karta hai, Studio Video Status section, card badge aur combined status filter UI.
+
+## 2026-12-21 — Video Notes (Apne Notes)
+
+Aaj ki nayi feature: har video/project ke liye apne personal notes.
+
+- Studio screen mein "Video Notes / Apne Notes" section hai: bara textarea (mobile par asaan), character count, zyada se zyada 2000 characters.
+- "Notes save karo" button notes ko server par usi project ke saath save karta hai, is liye page reload / app dobara kholne par notes wapas aa jate hain. Save par "Notes save ho gaye ✓" confirmation dikhta hai, aur unsaved changes hon to "Unsaved changes hain" warning nazar aati hai.
+- Notes khaali karke save karne se notes clear ho jate hain ("Notes clear ho gaye ✓").
+- "Meri videos" list mein notes wali video ke card par "📝 Notes" badge dikhta hai, aur search notes ke text ko bhi match karta hai (favorite/tag/status/sort filters ke saath kaam karta hai).
+- Project duplicate karne par notes bhi copy mein aa jate hain.
+
+Code summary:
+- Server: projects table mein notes field; naya action `updateProjectNotes` sirf usi project row par notes save karta hai (scenes, tasveerein, narration, poster, publish kit aur baqi settings untouched), 2000 characters ki limit ke saath.
+- Client: Studio mein notes section (textarea + character count + save button + saved/unsaved state), "Meri videos" card par 📝 Notes badge, aur search filter mein notes text match.
+- Duplicate project notes ko bhi copy karta hai.
+- Verify: build/audit pass (mobile overflow 0, console error nahi); notes save karke reload par wapas mile, duplicate mein copy hue, search se notes wala lafz match hua aur card badge dikha, unsaved warning aur clear flow bhi test hue. Test copies delete kar di gayin, asal videos untouched hain.
+
+Istimal: video kholo → Studio mein "Video Notes / Apne Notes" section mein apne notes likho (upload plan, title ideas, kya change karna hai) → "Notes save karo" dabao.
