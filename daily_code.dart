@@ -441,3 +441,12 @@ bool hasNoteBetweenLengths(int minLength, int maxLength) {
 void printHasNoteBetweenLengths(int minLength, int maxLength) {
   print('Has note between $minLength and $maxLength chars: ${hasNoteBetweenLengths(minLength, maxLength)}');
 }
+
+// Day 48 - Check if all notes are between two lengths
+bool allNotesBetweenLengths(int minLength, int maxLength) {
+  return days.every((day) => day.note.length >= minLength && day.note.length <= maxLength);
+}
+
+void printAllNotesBetweenLengths(int minLength, int maxLength) {
+  print('All notes between $minLength and $maxLength chars: ${allNotesBetweenLengths(minLength, maxLength)}');
+}
