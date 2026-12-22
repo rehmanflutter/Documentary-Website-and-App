@@ -328,3 +328,15 @@ Code summary:
 - Verify: build/audit pass (mobile overflow 0, console error nahi); notes save karke reload par wapas mile, duplicate mein copy hue, search se notes wala lafz match hua aur card badge dikha, unsaved warning aur clear flow bhi test hue. Test copies delete kar di gayin, asal videos untouched hain.
 
 Istimal: video kholo → Studio mein "Video Notes / Apne Notes" section mein apne notes likho (upload plan, title ideas, kya change karna hai) → "Notes save karo" dabao.
+
+
+## 2026-12-22 — Upload Plan (Upload ki Tareekh)
+
+Har video ke liye planned YouTube upload date set kar sakte hain. Studio ke "Upload Plan (Upload ki Tareekh)" section mein date picker se tareekh chun kar "Tareekh save karo" se save aur "Tareekh hatao" se clear hoti hai, saved/unsaved state saaf nazar aata hai. "Meri videos" list mein card par 📅 badge tareekh ke saath relative label dikhata hai ("Aaj upload", "Kal upload", "X din baaki", tareekh guzar jaye to overdue rang mein "X din guzar gaye"), aur Upload Plan filter (Sab / Aaj upload / Aanay walay 7 din / Tareekh guzar gayi / Bina tareekh) search, favorites, tag aur status filters aur sort ke saath mil kar kaam karta hai. Duplicate copy par upload tareekh copy nahi hoti — copy bina tareekh ke start hoti hai.
+
+Code summary:
+- Project row par naya nullable `publishDate` field (YYYY-MM-DD); purani videos bina tareekh (null) rehti hain.
+- Naya server action `updateProjectPublishDate`: date validate karta hai (galat format ya na-mumkin tareekh Roman Urdu error se reject), null par clear karta hai, aur sirf yehi field badalta hai — scenes, images, narration, poster, publish kit, tags, status aur notes untouched rehte hain.
+- Studio mein Video Notes ke baad "Upload Plan (Upload ki Tareekh)" section: date picker, save/clear buttons, saved/unsaved state aur relative label preview.
+- "Meri videos" cards par 📅 badge + relative label (user ki local date se calculate, overdue highlight) aur Upload Plan filter jo baaki filters/sort ke saath combine hota hai.
+- `duplicateProject` copy ka `publishDate` null rakhta hai.
