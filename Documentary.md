@@ -340,3 +340,12 @@ Code summary:
 - Studio mein Video Notes ke baad "Upload Plan (Upload ki Tareekh)" section: date picker, save/clear buttons, saved/unsaved state aur relative label preview.
 - "Meri videos" cards par 📅 badge + relative label (user ki local date se calculate, overdue highlight) aur Upload Plan filter jo baaki filters/sort ke saath combine hota hai.
 - `duplicateProject` copy ka `publishDate` null rakhta hai.
+
+
+---
+
+## 2026-12-23 — Video Series (Series ka Naam + Part Number)
+
+**Kya karti hai:** Studio mein naya section "Video Series (Part 1, Part 2…)" hai jahan user apni video ke liye series ka naam (max 60 characters) aur part number (1–999) likh kar "Series save karo" se save kar sakta hai, aur "Series hatao" se clear kar sakta hai. Khaali naam ya galat part number par saaf Roman Urdu error milta hai. "Meri videos" list mein video ke card par "📺 <series> — Part <N>" badge dikhta hai, search series ke naam se bhi match karta hai (baaki filters ke saath mil kar), aur project duplicate karne par copy wahi series naam rakhti hai lekin part number ek barh jata hai (Part 3 ka copy Part 4; 999 ho to 999 hi rehta hai). Jiski series set nahi, uske copy ki bhi set nahi hoti.
+
+**Code summary:** Migration 0018 se projects table mein seriesName aur seriesPart columns add hue. Naya server action `updateProjectSeries` naam (trim, max 60) aur part (1–999 poora number) validate karke save karta hai, ya dono null karke clear karta hai. `listProjects`/`getProject` ab series fields bhi return karte hain. Client mein Studio ka naya Video Series section, "Meri videos" card badge aur search match add hua; `duplicateProject` series naam copy karke part number min(999, part+1) set karta hai. Build + audit pass, mobile overflow 0, save/reload/badge/search/duplicate sab verify hue.
