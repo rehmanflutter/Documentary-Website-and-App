@@ -459,3 +459,12 @@ String? firstNoteBetweenLengths(int minLength, int maxLength) {
 void printFirstNoteBetweenLengths(int minLength, int maxLength) {
   print('First note between $minLength and $maxLength chars: ${firstNoteBetweenLengths(minLength, maxLength) ?? 'none'}');
 }
+
+// Day 50 - Last note between two lengths
+String? lastNoteBetweenLengths(int minLength, int maxLength) {
+  final matches = notesBetweenLengths(minLength, maxLength);
+  return matches.isEmpty ? null : matches.last;
+}
+void printLastNoteBetweenLengths(int minLength, int maxLength) {
+  print('Last note between $minLength and $maxLength chars: ${lastNoteBetweenLengths(minLength, maxLength) ?? 'none'}');
+}
