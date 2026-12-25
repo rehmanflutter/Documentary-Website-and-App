@@ -468,3 +468,11 @@ String? lastNoteBetweenLengths(int minLength, int maxLength) {
 void printLastNoteBetweenLengths(int minLength, int maxLength) {
   print('Last note between $minLength and $maxLength chars: ${lastNoteBetweenLengths(minLength, maxLength) ?? 'none'}');
 }
+
+// Day 51 - List notes outside two lengths
+List<String> notesOutsideLengths(int minLength, int maxLength) {
+  return days.where((day) => day.note.length < minLength || day.note.length > maxLength).map((day) => day.note).toList();
+}
+void printNotesOutsideLengths(int minLength, int maxLength) {
+  print('Notes outside $minLength and $maxLength chars: ${notesOutsideLengths(minLength, maxLength).join(', ')}');
+}
