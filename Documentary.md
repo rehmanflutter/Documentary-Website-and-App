@@ -360,3 +360,16 @@ Code summary:
 **Why:** Web research on documentary and AI video-maker tools and YouTube documentary scripting shows creators are advised to open with a strong hook in the first 30 seconds instead of a greeting or intro, re-hook viewers between beats, keep pacing tight, and end with a next-step call to action. The existing Video Readiness Report only checks production completeness, so this fills that gap.
 
 **Code summary:** Client-side analysis of the visible scenes' narration in the Studio (no paid API, no API key, no payment service, no database change). The score is computed transparently from the opening, pacing, re-hook, and ending checks. Skipped scenes are excluded. The whole website UI remains English only; user content (titles, topics, narration, notes, tags, series names) was not changed. Verified in testing: a weak greeting opening scored 30/100 (Weak) with matching tips, a strong question-plus-number opening with a call-to-action ending scored 100/100 (Strong), and hiding a scene excluded it and recomputed the score live. Build and audit passed with no mobile overflow and no console errors.
+
+
+---
+
+## 2026-12-25 — Pinned Comment & End Screen Plan
+
+**Research finding:** Current AI documentary tools ship a ready-to-post pack (titles, description, chapters, tags), and creator guidance shows pinned comments, cards, and end screens are free YouTube tools that many creators forget to set up. This feature adds that missing ready-to-post step for free, with no paid API or API key.
+
+**What it does:** In the Studio for the open video, directly after YouTube Chapters, the new "Pinned Comment & End Screen Plan" panel generates a ready-to-paste pinned comment from the real video title, series name/part, and tags; an end screen plan with the start time for the last 20 seconds, the two recommended elements (next video/playlist + Subscribe), and a spoken line suggestion; and card suggestions near 25%, 50%, and 75% of the video, snapped to scene starts and never in the first 15 seconds. Short videos show a clear note when end screens need a longer video, and fewer cards are suggested when they would crowd the end screen.
+
+**How to use it:** Open a video, go to Studio, and find "Pinned Comment & End Screen Plan" after YouTube Chapters. Fill in "Next video title", "Playlist name or link (optional)", and "Question for viewers" — the preview updates live as you type. Click "Save plan fields" to save them for that video, or "Clear plan fields" to reset. Use "Copy pinned comment" to paste into YouTube, "Copy full plan" for everything, or "Download plan (.txt)" to save the plan as a text file.
+
+**Code summary:** Added three per-project saved fields (nextVideoTitle, playlistNameOrLink, viewerQuestion) with empty-string defaults via migration 0019 so existing videos open normally, a new updatePinnedCommentPlan server action to save/clear them, and copying of the fields in duplicateProject. The client panel computes timestamps from the same scene timing basis as YouTube Chapters/export (labelled as narration estimates before scene pictures exist, with a clear message and no fake timestamps when there are no scenes), builds the pinned comment/end screen/card text from real project data, and provides clipboard copy plus a .txt download. All UI text is English only and no paid API, key, or service was added.
