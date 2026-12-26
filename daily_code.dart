@@ -476,3 +476,11 @@ List<String> notesOutsideLengths(int minLength, int maxLength) {
 void printNotesOutsideLengths(int minLength, int maxLength) {
   print('Notes outside $minLength and $maxLength chars: ${notesOutsideLengths(minLength, maxLength).join(', ')}');
 }
+
+// Day 52 - Count notes outside two lengths
+int countNotesOutsideLengths(int minLength, int maxLength) {
+  return notesOutsideLengths(minLength, maxLength).length;
+}
+void printCountNotesOutsideLengths(int minLength, int maxLength) {
+  print('Notes outside $minLength and $maxLength chars: ${countNotesOutsideLengths(minLength, maxLength)}');
+}
