@@ -484,3 +484,11 @@ int countNotesOutsideLengths(int minLength, int maxLength) {
 void printCountNotesOutsideLengths(int minLength, int maxLength) {
   print('Notes outside $minLength and $maxLength chars: ${countNotesOutsideLengths(minLength, maxLength)}');
 }
+
+// Day 53 - Check if any note is outside two lengths
+bool hasNoteOutsideLengths(int minLength, int maxLength) {
+  return days.any((day) => day.note.length < minLength || day.note.length > maxLength);
+}
+void printHasNoteOutsideLengths(int minLength, int maxLength) {
+  print('Has note outside $minLength and $maxLength chars: ${hasNoteOutsideLengths(minLength, maxLength)}');
+}
