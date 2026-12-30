@@ -509,3 +509,12 @@ String? firstNoteOutsideLengths(int minLength, int maxLength) {
 void printFirstNoteOutsideLengths(int minLength, int maxLength) {
   print('First note outside $minLength and $maxLength chars: ${firstNoteOutsideLengths(minLength, maxLength) ?? 'none'}');
 }
+
+// Day 56 - Last note outside two lengths
+String? lastNoteOutsideLengths(int minLength, int maxLength) {
+  final matches = notesOutsideLengths(minLength, maxLength);
+  return matches.isEmpty ? null : matches.last;
+}
+void printLastNoteOutsideLengths(int minLength, int maxLength) {
+  print('Last note outside $minLength and $maxLength chars: ${lastNoteOutsideLengths(minLength, maxLength) ?? 'none'}');
+}
