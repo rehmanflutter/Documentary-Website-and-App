@@ -518,3 +518,11 @@ String? lastNoteOutsideLengths(int minLength, int maxLength) {
 void printLastNoteOutsideLengths(int minLength, int maxLength) {
   print('Last note outside $minLength and $maxLength chars: ${lastNoteOutsideLengths(minLength, maxLength) ?? 'none'}');
 }
+
+// Day 57 - List notes starting with a given prefix
+List<String> notesStartingWith(String prefix) {
+  return days.where((day) => day.note.toLowerCase().startsWith(prefix.toLowerCase())).map((day) => day.note).toList();
+}
+void printNotesStartingWith(String prefix) {
+  print('Notes starting with "$prefix": ${notesStartingWith(prefix).join(', ')}');
+}
