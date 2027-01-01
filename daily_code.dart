@@ -526,3 +526,11 @@ List<String> notesStartingWith(String prefix) {
 void printNotesStartingWith(String prefix) {
   print('Notes starting with "$prefix": ${notesStartingWith(prefix).join(', ')}');
 }
+
+// Day 58 - Count notes starting with a given prefix
+int countNotesStartingWith(String prefix) {
+  return notesStartingWith(prefix).length;
+}
+void printCountNotesStartingWith(String prefix) {
+  print('Notes starting with "$prefix": ${countNotesStartingWith(prefix)}');
+}
