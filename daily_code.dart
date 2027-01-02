@@ -534,3 +534,11 @@ int countNotesStartingWith(String prefix) {
 void printCountNotesStartingWith(String prefix) {
   print('Notes starting with "$prefix": ${countNotesStartingWith(prefix)}');
 }
+
+// Day 59 - Check if any note starts with a given prefix
+bool hasNoteStartingWith(String prefix) {
+  return days.any((day) => day.note.toLowerCase().startsWith(prefix.toLowerCase()));
+}
+void printHasNoteStartingWith(String prefix) {
+  print('Has note starting with "$prefix": ${hasNoteStartingWith(prefix)}');
+}
